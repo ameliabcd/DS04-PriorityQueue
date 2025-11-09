@@ -4,8 +4,8 @@
  */
 public class Patient {
     private String name;
-    private int severityLevel;  // 1 = Critical, 2 = Urgent, 3 = Semi-urgent, 4 = Non-urgent
-    private int arrivalTime;    // Time in minutes since ER opened
+    private Integer severityLevel;  // 1 = Critical, 2 = Urgent, 3 = Semi-urgent, 4 = Non-urgent
+    private Integer arrivalTime;    // Time in minutes since ER opened
     
     /**
      * Constructor for Patient

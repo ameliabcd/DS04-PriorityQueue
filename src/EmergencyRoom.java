@@ -6,13 +6,15 @@ import java.util.*;
  */
 public class EmergencyRoom {
     private PriorityQueue<Patient> patientQueue;
-    
+
+
     /**
      * Constructor - Initialize the PriorityQueue with your custom Comparator
      * STUDENT TODO: Create a Comparator that orders patients by:
      *   1. Severity level (lower number = higher priority)
      *   2. Arrival time (earlier arrival = higher priority if severity is equal)
      */
+
     public EmergencyRoom() {
         // TODO: Initialize patientQueue with a custom Comparator
         // Hint: You can use a lambda expression or create a separate Comparator class
@@ -24,7 +26,14 @@ public class EmergencyRoom {
                 // TODO: Implement comparison logic here
                 // Step 1: Compare severity levels (lower is higher priority)
                 // Step 2: If severity is equal, compare arrival times (earlier is higher priority)
-                return 0; // REPLACE THIS
+                if(p1.getSeverityLevel()!=p2.getSeverityLevel())
+                {
+                    return Integer.compare(p1.getSeverityLevel(), p2.getSeverityLevel());
+                }
+                else
+                {
+                    return Integer.compare(p1.getArrivalTime(),p2.getArrivalTime());
+                }// REPLACE THIS
             }
         });
     }
@@ -35,6 +44,8 @@ public class EmergencyRoom {
      */
     public void admitPatient(Patient p) {
         // TODO: Add the patient to the priority queue
+        patientQueue.add(p);
+
     }
     
     /**
@@ -44,7 +55,7 @@ public class EmergencyRoom {
     public Patient treatNextPatient() {
         // TODO: Remove and return the highest priority patient
         // Hint: What PriorityQueue method removes and returns the head?
-        return null; // REPLACE THIS
+        return patientQueue.poll(); // REPLACE THIS
     }
     
     /**
@@ -53,7 +64,7 @@ public class EmergencyRoom {
      */
     public int getWaitingPatients() {
         // TODO: Return the size of the queue
-        return 0; // REPLACE THIS
+        return patientQueue.size(); // REPLACE THIS
     }
     
     /**
@@ -63,7 +74,7 @@ public class EmergencyRoom {
     public Patient peekNextPatient() {
         // TODO: Return the head of the queue without removing it
         // Hint: What PriorityQueue method lets you view the head?
-        return null; // REPLACE THIS
+        return patientQueue.peek(); // REPLACE THIS
     }
     
     /**

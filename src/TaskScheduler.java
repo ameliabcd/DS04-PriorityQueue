@@ -25,7 +25,19 @@ public class TaskScheduler {
                 // Step 1: Compare priority levels (lower is higher priority)
                 // Step 2: If priority is equal, compare estimated minutes (shorter first)
                 // Step 3: If both are equal, compare task names alphabetically
-                return 0; // REPLACE THIS
+                if(t1.getPriorityLevel()!=t2.getPriorityLevel())
+                {
+                    return Integer.compare(t1.getPriorityLevel(), t2.getPriorityLevel());
+                }
+                else if(t1.getEstimatedMinutes()!=t2.getEstimatedMinutes())
+                {
+                    return Integer.compare(t1.getEstimatedMinutes(),t2.getEstimatedMinutes());
+                }
+                else
+                {
+                    return t1.getTaskName().compareTo(t2.getTaskName());
+                }
+                // REPLACE THIS
             }
         });
     }
@@ -36,6 +48,7 @@ public class TaskScheduler {
      */
     public void addTask(Task t) {
         // TODO: Add the task to the priority queue
+        taskQueue.add(t);
     }
     
     /**
@@ -44,7 +57,7 @@ public class TaskScheduler {
      */
     public Task getNextTask() {
         // TODO: Remove and return the highest priority task
-        return null; // REPLACE THIS
+        return taskQueue.poll(); // REPLACE THIS
     }
     
     /**
@@ -56,8 +69,13 @@ public class TaskScheduler {
         // TODO: Return the next n tasks without removing them from the queue
         // Hint: You'll need to create a temporary copy of the queue
         List<Task> tasks = new ArrayList<>();
+        PriorityQueue<Task> copy=taskQueue;
         
         // Your implementation here
+        for(int i=0;i<n;i++)
+        {
+            tasks.add(copy.poll());
+        }
         
         return tasks;
     }
@@ -67,6 +85,7 @@ public class TaskScheduler {
      */
     public void completeTask() {
         // TODO: Remove the highest priority task
+        taskQueue.poll();
     }
     
     /**
@@ -75,7 +94,7 @@ public class TaskScheduler {
      */
     public int getRemainingTasks() {
         // TODO: Return the size of the queue
-        return 0; // REPLACE THIS
+        return taskQueue.size(); // REPLACE THIS
     }
     
     /**
