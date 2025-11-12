@@ -56,6 +56,14 @@ public class HuffmanCompressor {
         // Hint: Iterate through the text and update the map
         for (char c : text.toCharArray()) {
             // TODO: Update frequency count for character c
+            if(!frequencyMap.containsKey(c))
+            {
+                frequencyMap.put(c,1);
+            }
+            else
+            {
+                frequencyMap.put(c,frequencyMap.get(c)+1);
+            }
         }
         
         return frequencyMap;
@@ -82,6 +90,8 @@ public class HuffmanCompressor {
         // TODO: Add all characters as leaf nodes to the priority queue
         for (Map.Entry<Character, Integer> entry : frequencyMap.entrySet()) {
             // TODO: Create a HuffmanNode and add to pq
+            HuffmanNode newHuff=new HuffmanNode(entry.getKey(),entry.getValue());
+            pq.add(newHuff);
         }
         
         // Special case: if only one unique character
@@ -93,17 +103,23 @@ public class HuffmanCompressor {
         // TODO: Build the tree by combining nodes
         while (pq.size() > 1) {
             // TODO: Remove two nodes with lowest frequency
-            HuffmanNode left = null;  // REPLACE THIS
-            HuffmanNode right = null; // REPLACE THIS
-            
+            HuffmanNode left;  // REPLACE THIS
+            HuffmanNode right; // REPLACE THIS
+
+            left=pq.poll();
+            right=pq.poll();
+
+
             // TODO: Create parent node with combined frequency
-            HuffmanNode parent = null; // REPLACE THIS
+            HuffmanNode parent; // REPLACE THIS
+            parent=new HuffmanNode(left.frequency+right.frequency,left,right );
             
             // TODO: Add parent back to queue
+            pq.add(parent);
         }
         
         // TODO: Return the root (last remaining node)
-        return null; // REPLACE THIS
+        return pq.poll();
     }
     
     /**
@@ -116,10 +132,7 @@ public class HuffmanCompressor {
      * - At leaf: save the code for that character
      */
     private void generateCodes(HuffmanNode node, String code) {
-        if (node == null) {
-            return;
-        }
-        
+
         // TODO: If this is a leaf node, save the code
         if (node.isLeaf()) {
             // Handle special case of single character
@@ -128,8 +141,11 @@ public class HuffmanCompressor {
         }
         
         // TODO: Recursively traverse left (add '0' to code)
-        
-        // TODO: Recursively traverse right (add '1' to code)
+        if(node.left != null)
+        generateCodes(node.left,code+"0");
+        if(node.right != null)
+            // TODO: Recursively traverse right (add '1' to code)
+        generateCodes(node.right,code+"1");
     }
     
     /**
@@ -138,10 +154,12 @@ public class HuffmanCompressor {
      */
     private String encodeText(String text) {
         StringBuilder encoded = new StringBuilder();
-        
+
         // TODO: For each character in text, append its Huffman code
         for (char c : text.toCharArray()) {
             // TODO: Get the code for character c and append to encoded
+            //encoded.append( generateCodes(buildHuffmanTree(buildFrequencyMap(c)), ""));
+            encoded.append(huffmanCodes.get(c));
         }
         
         return encoded.toString();
@@ -165,11 +183,29 @@ public class HuffmanCompressor {
         
         StringBuilder decoded = new StringBuilder();
         HuffmanNode current = root;
-        
+        String pathToBuild = "";
+
+
         // TODO: Traverse the tree using the bits
         for (char bit : compressedBits.toCharArray()) {
             // TODO: Move left or right based on bit
-            
+
+             if(bit=='0')
+            {
+                pathToBuild+="0";
+                current=current.left;
+            }
+            else if(bit=='1')
+            {
+                pathToBuild+="1";
+                current=current.right;
+            }
+
+            if(current.isLeaf())
+            {
+                decoded.append(current.character);
+                current=root;
+            }
             // TODO: If reached a leaf node, add character and reset to root
         }
         
